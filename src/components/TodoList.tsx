@@ -1,0 +1,23 @@
+import React from 'react';
+import './InptField.css'
+import type { Todo } from '../model';
+import SingleTodo from './singleTodo';
+
+interface Props{
+    todos:Todo[];
+    setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
+}
+const TodoList = ({todos,setTodos}:Props) => {
+  return (
+    <div className='todos'>
+        {todos.map((todo)=>(
+            <SingleTodo 
+            todo={todo} 
+            key={todo.id} 
+            todos={todos}/>
+        ))}
+    </div>
+  )
+}
+
+export default TodoList
